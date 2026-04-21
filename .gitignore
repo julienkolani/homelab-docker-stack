@@ -1,0 +1,24 @@
+# SSL certificates and private keys
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+*.pem
+*.srl
+ssl/
+
+# Environment variables
+.env
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Vagrant
+.vagrant/
+*.box

@@ -1,0 +1,71 @@
+lab_admin_sys:
+  views:
+    - name: Dashboard Overview
+      url: https://dashboard.admin-sys.server.net
+    - name: User Management
+      url: https://users.admin-sys.server.net
+    - name: System Monitoring
+      url: https://monitoring.admin-sys.server.net
+    - name: Reports and Analytics
+      url: https://reports.admin-sys.server.net
+  Gitlab:
+    server:
+      - name: Gitlab CE
+        url: https://gitlab-ce.server.net
+    footer:
+      - name: Custom Footer
+        url: https://layouts.admin-sys.server.net/footer.html
+  partials:
+    header:
+      - name: Header Partial
+        url: https://partials.admin-sys.server.net/header.html
+    list:
+      - name: Data List
+        url: https://partials.admin-sys.server.net/data-list.html
+    message:
+      - name: Notification Center
+        url: https://partials.admin-sys.server.net/notifications.html
+    panel:
+      - name: Settings Panel
+        url: https://partials.admin-sys.server.net/settings.html
+    prompt:
+      - name: User Prompt
+        url: https://partials.admin-sys.server.net/prompt.html
+    sub-header:
+      - name: Sub-Header
+        url: https://partials.admin-sys.server.net/sub-header.html
+  ui:
+    box-color:
+      - name: Blue Box
+        url: https://ui.admin-sys.server.net/blue-box.html
+    button:
+      - name: Primary Button
+        url: https://ui.admin-sys.server.net/primary-button.html
+    charts:
+      border:
+        - name: Line Chart
+          url: https://ui.admin-sys.server.net/line-chart.html
+      progress:
+        - name: Progress Bar
+          url: https://ui.admin-sys.server.net/progress-bar.html
+    check:
+      - name: Checkmark Icon
+        url: https://ui.admin-sys.server.net/checkmark-icon.html
+    dropdown:
+      - name: Dropdown Menu
+        url: https://ui.admin-sys.server.net/dropdown-menu.html
+    input:
+      - name: Text Input
+        url: https://ui.admin-sys.server.net/text-input.html
+    radio:
+      - name: Radio Button
+        url: https://ui.admin-sys.server.net/radio-button.html
+    rating-stars:
+      - name: Rating Stars
+        url: https://ui.admin-sys.server.net/rating-stars.html
+    textarea:
+      - name: Textarea
+        url: https://ui.admin-sys.server.net/textarea.html
+    toggle:
+      - name: Toggle Switch
+        url: https://ui.admin-sys.server.net/toggle-switch.html

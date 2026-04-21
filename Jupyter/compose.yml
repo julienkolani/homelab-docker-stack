@@ -1,0 +1,20 @@
+version: '3'
+
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "8040:8000"
+    volumes:
+      - ./jupyter_config:/root/.jupyter
+      - /home/julien:/home/workdir/host
+    networks:
+      lab_network:
+        ipv4_address: 172.28.0.40
+
+networks:
+  lab_network:
+    external: true

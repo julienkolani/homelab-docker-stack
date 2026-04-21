@@ -1,0 +1,88 @@
+name: gitlab
+
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:latest
+    restart: always
+    hostname: gitlab-ce.server.net
+    container_name: gitlab-ce
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url "https://gitlab-ce.server.net"
+        nginx['ssl_certificate'] = "/etc/gitlab/ssl/gitlab-ce.server.net.crt"
+        nginx['ssl_certificate_key'] = "/etc/gitlab/ssl/gitlab-ce.server.net.key"
+        registry_external_url 'https://gitlab-ce.server.net:5050'
+        registry_nginx['enable'] = true
+        registry_nginx['http2_enabled'] = true
+        registry_nginx['gzip'] = "on"
+        registry_nginx['gzip_http_version'] = "1.1"
+        registry_nginx['gzip_comp_level'] = "3"
+        registry_nginx['gzip_proxied'] = "any"
+        registry_nginx['gzip_types'] = ["*"]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "5005:5005" # For GitLab Runner
+      - "50443:443" # For GitLab Runner HTTPS
+    volumes:
+      - gitlab-data:/var/opt/gitlab
+      - gitlab-config:/etc/gitlab
+      - gitlab-logs:/var/log/gitlab
+      - registry-data:/var/lib/registry
+      - ./config/etc/gitlab/ssl:/etc/gitlab/ssl:ro
+      - /etc/hosts:/etc/hosts:ro
+    networks:
+      lab_network:
+        ipv4_address: 172.28.0.30
+
+  runner1:
+    build:
+      context: .
+      dockerfile: runner_config/Dockerfile
+    restart: always
+    container_name: runner1
+    environment:
+      REGISTER_NON_INTERACTIVE: "true"
+      RUNNER_EXECUTOR: "shell"
+      GITLAB_URL: "https://gitlab-ce.server.net/"
+      GITLAB_TOKEN: "glrt-a4jactUDHhoUwXU2yYZ4"
+    volumes:
+      - ./config/etc/gitlab-runner/runner1:/runner_data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./ssl:/runner_ssl:ro
+      - /etc/hosts:/etc/hosts:ro
+    networks:
+      lab_network:
+        ipv4_address: 172.28.0.32
+
+  runner2:
+    build:
+      context: .
+      dockerfile: runner_config/Dockerfile
+    restart: always
+    container_name: runner2
+    environment:
+      REGISTER_NON_INTERACTIVE: "true"
+      RUNNER_EXECUTOR: "shell"
+      GITLAB_URL: "https://gitlab-ce.server.net/"
+      GITLAB_TOKEN: "glrt-QoyPPqdh9sXzQzFgyeMP"
+    volumes:
+      - /config/etc/gitlab-runner/runner2:/runner_data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./ssl:/runner_ssl:ro
+      - /etc/hosts:/etc/hosts:ro
+    networks:
+      lab_network:
+        ipv4_address: 172.28.0.33
+
+
+networks:
+  lab_network:
+    external: true
+
+
+volumes:
+  gitlab-data:
+  gitlab-config:
+  gitlab-logs:
+  registry-data:

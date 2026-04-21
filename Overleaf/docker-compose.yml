@@ -1,0 +1,63 @@
+services:
+  sharelatex:
+    restart: always
+    image: sharelatex/sharelatex
+    container_name: sharelatex
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - 3002:80
+    stop_grace_period: 60s
+    volumes:
+      - /home/julien/sharelatex_data:/var/lib/overleaf
+      - /home/julien/sharelatex_data/texlive:/usr/local/texlive
+    environment:
+      OVERLEAF_APP_NAME: Overleaf Community Edition
+      OVERLEAF_MONGO_URL: mongodb://mongo:27017/sharelatex
+      OVERLEAF_REDIS_HOST: redis
+      REDIS_HOST: redis
+      ENABLED_LINKED_FILE_TYPES: 'project_file,project_output_file'
+      ENABLE_CONVERSIONS: 'true'
+      EMAIL_CONFIRMATION_DISABLED: 'true'
+      TEXMFVAR: /var/lib/overleaf/tmp/texmf-var
+      SANDBOXED_COMPILES: 'true'
+      SANDBOXED_COMPILES_SIBLING_CONTAINERS: 'true'
+      SANDBOXED_COMPILES_HOST_DIR: '/home/user/sharelatex_data/data/compiles'
+
+  mongo:
+    restart: always
+    image: mongo
+    container_name: mongo
+    command: >
+      bash -c "if [ ! -f /data/db/.init_done ]; then
+                 mongod --replSet overleaf --bind_ip_all & 
+                 sleep 10 && 
+                 mongo --eval 'rs.initiate()' && 
+                 touch /data/db/.init_done; 
+               fi && tail -f /dev/null"
+    volumes:
+      - /home/julien/mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: sharelatex
+    extra_hosts:
+      - "mongo:127.0.0.1"
+    healthcheck:
+      test: echo 'db.stats().ok' | mongo mongo:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  redis:
+    restart: always
+    image: redis
+    container_name: redis
+    volumes:
+      - /home/julien/redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

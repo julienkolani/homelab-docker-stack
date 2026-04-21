@@ -1,0 +1,72 @@
+# Base Python modules
+requests
+
+# Django modules
+Django
+djangorestframework
+django-cors-headers
+django-environ
+
+# Usual Python modules
+psycopg2-binary
+celery
+redis
+pillow
+
+# Data science modules
+pandas
+deepdiff
+matplotlib
+numpy
+scikit-learn
+PyYAML
+beautifulsoup4
+json5
+scipy
+jupyterlab
+
+# Hacking and security modules
+requests
+beautifulsoup4
+
+# Scraping modules
+scrapy
+selenium
+
+# Machine Learning and AI
+keras
+torch
+transformers
+xgboost
+
+# Data visualization
+seaborn
+plotly
+bokeh
+
+# Web scraping and automation
+mechanize
+html5lib
+fake-useragent
+
+# Additional useful modules
+openai
+loguru
+pytest
+pytest-django
+
+# Networking and web development
+flask
+fastapi
+
+
+# TensorFlow GPU
+tensorflow
+
+# PyTorch avec support CUDA
+torch
+torchvision
+torchaudio
+
+#Additional
+jupyter_contrib_nbextensions

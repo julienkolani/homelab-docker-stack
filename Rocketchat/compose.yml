@@ -1,0 +1,61 @@
+name: rocketchat
+
+services:
+  nginx:
+    image: nginx:stable-alpine
+    container_name: rocketchat-proxy
+    restart: always
+    # ports:
+    #   - "80:80"
+    #   - "443:443"
+    volumes:
+      - ./ssl:/ssl:ro
+      - ./rocketchat.conf:/etc/nginx/conf.d/rocketchat.conf:ro
+    depends_on:
+      - rocketchat
+    networks:
+      lab_network:
+        ipv4_address: 172.28.0.22
+
+  rocketchat:
+    container_name: rocketchat
+    image: registry.rocket.chat/rocketchat/rocket.chat:latest
+    restart: always
+    depends_on:
+      - mongodb
+    networks:
+      lab_network:
+        ipv4_address: 172.28.0.20
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/rocketchat?replicaSet=rs0
+      - MONGO_OPLOG_URL=mongodb://mongodb:27017/local?replicaSet=rs0
+      - ROOT_URL=https://rocketchat.server.net
+      - PORT=3000
+    expose:
+      - 3000
+
+  mongodb:
+    container_name: rocketchat-mongodb
+    image: docker.io/bitnami/mongodb:5.0
+    restart: always
+    volumes:
+      - mongodb_data:/bitnami/mongodb
+    environment:
+      MONGODB_REPLICA_SET_MODE: primary
+      MONGODB_REPLICA_SET_NAME: rs0
+      MONGODB_PORT_NUMBER: 27017
+      MONGODB_INITIAL_PRIMARY_HOST: mongodb
+      MONGODB_INITIAL_PRIMARY_PORT_NUMBER: 27017
+      MONGODB_ADVERTISED_HOSTNAME: mongodb
+      MONGODB_ENABLE_JOURNAL: true
+      ALLOW_EMPTY_PASSWORD: "yes"
+    networks:
+      lab_network:
+        ipv4_address: 172.28.0.21
+
+networks:
+  lab_network:
+    external: true
+
+volumes:
+  mongodb_data:
