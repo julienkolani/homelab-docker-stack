@@ -1,50 +1,29 @@
 # Homelab Docker Stack
 
-A self-hosted infrastructure stack deployed with Docker Compose. Services include GitLab CE with runners, JupyterLab, Overleaf (collaborative LaTeX editor), Rocket.Chat messaging server, and Portainer container management. Designed for an on-premises lab environment.
+Stack complète de services auto-hébergés déployée avec Docker Compose pour un environnement lab on-premises.
 
-## Features
+## Services inclus
 
-- GitLab CE with custom runner configuration
-- JupyterLab with custom Dockerfile and Python dependencies
-- Overleaf self-hosted collaborative LaTeX editor
-- Rocket.Chat messaging server with Nginx reverse proxy
-- Portainer container management UI
-- SitesHubs: dynamic HTML hub page with Nginx and Jinja2 templating
+- **GitLab CE** — Forge logicielle avec runner intégré
+- **JupyterLab** — Environnement de notebooks Python
+- **Overleaf** — Éditeur LaTeX collaboratif
+- **Rocket.Chat** — Serveur de messagerie
+- **Portainer** — Interface de gestion des conteneurs
+- **SitesHubs** — Portail interne généré par Jinja2
 
-## Tech Stack
+## Stack technique
 
-- Docker Compose
-- GitLab CE
-- JupyterLab
-- Overleaf (community edition)
-- Rocket.Chat
-- Portainer
-- Nginx
-- Python (Jinja2, PyYAML)
+- Docker Compose, Nginx
+- GitLab, Overleaf, Rocket.Chat, Portainer
 
-## Setup
-
-Each service has its own directory with a `compose.yml` or `docker-compose.yml` file.
+## Utilisation
 
 ```bash
-cd Gitlab
-docker compose up -d
-
-cd ../Jupyter
-docker compose up -d
-
-# Repeat for each service directory
+# Démarrer un service
+docker compose -f Gitlab/compose.yml up -d
+docker compose -f Overleaf/docker-compose.yml up -d
 ```
 
-Set environment variables in a `.env` file in each service directory before starting.
+## Sécurité
 
-## Project Structure
-
-```
-Gitlab/             # GitLab CE + runner configuration
-Jupyter/            # JupyterLab with custom image
-Overleaf/           # Overleaf self-hosted instance
-Rocketchat/         # Rocket.Chat + Nginx config
-Portainer/          # Portainer container management
-SitesHubs/          # Hub landing page (Nginx + Jinja2)
-```
+Les clés privées (`*.key`) sont exclues du dépôt.
